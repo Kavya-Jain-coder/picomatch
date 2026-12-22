@@ -70,4 +70,16 @@ describe('alarms: parse splitTopLevel', () => {
     assert(isMatch('a*', '+([a|*|b])'));
     assert(isMatch('b|a', '+([a|*|b])'));
   });
+
+  it('should split at a pipe after a closed bracket', () => {
+    // `a` overlaps with `aa`, so the extglob is risky and is not expanded
+    assert(!isMatch('a', '+([b]|a|aa)'));
+    assert(!isMatch('aaa', '+([b]|a|aa)'));
+  });
+
+  it('should split at a pipe after an unopened closing bracket', () => {
+    // `a` overlaps with `aa`, so the extglob is risky and is not expanded
+    assert(!isMatch('a', '+(]|a|aa)'));
+    assert(!isMatch('aaa', '+(]|a|aa)'));
+  });
 });
