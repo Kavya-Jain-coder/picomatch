@@ -82,4 +82,10 @@ describe('alarms: parse splitTopLevel', () => {
     assert(!isMatch('a', '+(]|a|aa)'));
     assert(!isMatch('aaa', '+(]|a|aa)'));
   });
+
+  it('should not split at a pipe inside parentheses', () => {
+    // the body is a single nested group, so it is expanded
+    assert(isMatch('a', '+(@(b|a|aa|c))'));
+    assert(isMatch('aaa', '+(@(b|a|aa|c))'));
+  });
 });
