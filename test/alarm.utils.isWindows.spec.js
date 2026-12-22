@@ -50,4 +50,21 @@ describe('utils.isWindows', () => {
 
     assert.strictEqual(utils.isWindows(), true);
   });
+
+  it('should return false when neither navigator nor process exists', () => {
+    const processDescriptor = Object.getOwnPropertyDescriptor(global, 'process');
+    let result;
+
+    setNavigator(undefined);
+
+    // restore process before asserting, since the test runner needs it
+    try {
+      Object.defineProperty(global, 'process', { configurable: true, value: undefined });
+      result = utils.isWindows();
+    } finally {
+      Object.defineProperty(global, 'process', processDescriptor);
+    }
+
+    assert.strictEqual(result, false);
+  });
 });
