@@ -37,6 +37,13 @@ describe('utils.isWindows', () => {
     assert.strictEqual(utils.isWindows(), true);
   });
 
+  it('should return false for a non-Windows navigator.platform', () => {
+    setNavigator({ platform: 'MacIntel' });
+    setProcessPlatform('win32');
+
+    assert.strictEqual(utils.isWindows(), false);
+  });
+
   it('should use process.platform when navigator has no platform', () => {
     setNavigator({});
     setProcessPlatform('win32');
