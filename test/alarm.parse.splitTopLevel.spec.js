@@ -1,0 +1,26 @@
+// Alarms by Inside Job. Each test here fails when one planted bug comes back.
+
+'use strict';
+
+const assert = require('assert');
+const { isMatch } = require('..');
+
+describe('alarms: parse splitTopLevel', () => {
+  it('should split a repeated extglob body that starts with a pipe', () => {
+    // the empty first branch makes the extglob risky, so it is not expanded
+    assert(!isMatch('a', '+(|a)'));
+    assert(!isMatch('aa', '+(|a)'));
+  });
+
+  it('should keep an escaped character and split at the pipe after it', () => {
+    // `\\a` overlaps with `aa`, so the extglob is risky and is not expanded
+    assert(!isMatch('a', '+(\\a|aa)'));
+    assert(!isMatch('aaa', '+(\\a|aa)'));
+  });
+
+  it('should keep the characters before an escape in the same branch', () => {
+    // the branches are `ba` and `a`, which do not overlap, so it is expanded
+    assert(isMatch('a', '+(b\\a|a)'));
+    assert(isMatch('baa', '+(b\\a|a)'));
+  });
+});
