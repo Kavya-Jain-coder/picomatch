@@ -46,4 +46,28 @@ describe('alarms: parse splitTopLevel', () => {
     assert(!isMatch('a', '+("b"|a|aa)'));
     assert(!isMatch('aaa', '+("b"|a|aa)'));
   });
+
+  it('should keep the double quotes of a quoted branch', () => {
+    // `"a"` and `a` are not seen as overlapping, so the extglob is expanded
+    assert(isMatch('a', '+("a"|a)'));
+    assert(isMatch('aa', '+("a"|a)'));
+  });
+
+  it('should keep the characters before a closing double quote', () => {
+    // the branches `"b"` and `"c"` differ, so the extglob is expanded
+    assert(isMatch('b', '+("b"|"c")'));
+    assert(isMatch('bcb', '+("b"|"c")'));
+  });
+
+  it('should keep each double quote only once in a branch', () => {
+    // the paren stays quoted, so the nested extglob makes the pattern risky
+    assert(!isMatch('(', '+(+("(")|b)'));
+    assert(!isMatch('b', '+(+("(")|b)'));
+  });
+
+  it('should not split at a pipe inside brackets', () => {
+    // the body is a single character class, so it is expanded
+    assert(isMatch('a*', '+([a|*|b])'));
+    assert(isMatch('b|a', '+([a|*|b])'));
+  });
 });
