@@ -16,4 +16,8 @@ describe('utils.escapeLast', () => {
   it('should skip an escaped occurrence and escape the previous one', () => {
     assert.strictEqual(utils.escapeLast('a[b\\[', '['), 'a\\[b\\[');
   });
+
+  it('should check the character immediately before a skipped occurrence', () => {
+    assert.strictEqual(utils.escapeLast('a\\\\', '\\'), 'a\\\\\\');
+  });
 });
