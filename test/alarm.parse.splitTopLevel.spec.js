@@ -35,4 +35,10 @@ describe('alarms: parse splitTopLevel', () => {
     assert(isMatch('**', '+(\\*|a)'));
     assert(isMatch('*a', '+(\\*|a)'));
   });
+
+  it('should not split at a pipe inside double quotes', () => {
+    // the quoted body is a single literal branch, so it is expanded
+    assert(isMatch('a||b', '+("a||b")'));
+    assert(isMatch('a||ba||b', '+("a||b")'));
+  });
 });
