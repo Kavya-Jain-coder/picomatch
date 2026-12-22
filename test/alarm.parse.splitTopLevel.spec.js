@@ -23,4 +23,16 @@ describe('alarms: parse splitTopLevel', () => {
     assert(isMatch('a', '+(b\\a|a)'));
     assert(isMatch('baa', '+(b\\a|a)'));
   });
+
+  it('should not split at an escaped pipe', () => {
+    // the branches are `a\|` and `b`, neither is empty, so it is expanded
+    assert(isMatch('a|', '+(a\\||b)'));
+    assert(isMatch('a|b', '+(a\\||b)'));
+  });
+
+  it('should keep the backslash of an escaped star in a branch', () => {
+    // `\*` is a literal star, not a wildcard branch, so it is expanded
+    assert(isMatch('**', '+(\\*|a)'));
+    assert(isMatch('*a', '+(\\*|a)'));
+  });
 });
