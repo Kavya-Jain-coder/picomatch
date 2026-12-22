@@ -1,0 +1,46 @@
+// Alarms by Inside Job. Each test here fails when one planted bug comes back.
+'use strict';
+
+const assert = require('assert');
+const utils = require('../lib/utils');
+
+describe('utils.isWindows', () => {
+  let navigatorDescriptor;
+  let platformDescriptor;
+
+  beforeEach(() => {
+    navigatorDescriptor = Object.getOwnPropertyDescriptor(global, 'navigator');
+    platformDescriptor = Object.getOwnPropertyDescriptor(process, 'platform');
+  });
+
+  afterEach(() => {
+    if (navigatorDescriptor) {
+      Object.defineProperty(global, 'navigator', navigatorDescriptor);
+    } else {
+      delete global.navigator;
+    }
+    Object.defineProperty(process, 'platform', platformDescriptor);
+  });
+
+  const setNavigator = value => {
+    Object.defineProperty(global, 'navigator', { configurable: true, value });
+  };
+
+  const setProcessPlatform = value => {
+    Object.defineProperty(process, 'platform', { configurable: true, value });
+  };
+
+  it('should prefer a Windows navigator.platform over process.platform', () => {
+    setNavigator({ platform: 'Win32' });
+    setProcessPlatform('linux');
+
+    assert.strictEqual(utils.isWindows(), true);
+  });
+
+  it('should use process.platform when navigator has no platform', () => {
+    setNavigator({});
+    setProcessPlatform('win32');
+
+    assert.strictEqual(utils.isWindows(), true);
+  });
+});
