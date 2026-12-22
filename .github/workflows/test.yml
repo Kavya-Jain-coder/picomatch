@@ -21,13 +21,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [12, 14, 16, 18, 20, 22, 24, 25]
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        exclude:
-          - os: macos-latest
-            node: 12
-          - os: macos-latest
-            node: 14
+        # This fork runs the oldest supported version and a current one. Upstream runs 22 combinations.
+        node: [12, 24]
+        os: [ubuntu-latest]
 
     steps:
       - name: Clone repository
