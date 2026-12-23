@@ -178,5 +178,11 @@ describe('picomatch', () => {
 
       assert.strictEqual(tokens[0].backslashes, true);
     });
+
+    it('should not start a new base after a closed paren group when scanning to the end', () => {
+      const { base, glob } = scan('(a)/b', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '(a)/b' });
+    });
   });
 });
