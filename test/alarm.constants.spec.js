@@ -70,4 +70,13 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "\\n" as CHAR_LINE_FEED', () => {
     assert.strictEqual(picomatch.constants.CHAR_LINE_FEED, '\n'.charCodeAt(0));
   });
+  it('should expose the character code of "\\u00A0" as CHAR_NO_BREAK_SPACE', () => {
+    assert.strictEqual(picomatch.constants.CHAR_NO_BREAK_SPACE, '\u00A0'.charCodeAt(0));
+  });
+  it('should expose the character code of "%" as CHAR_PERCENT', () => {
+    assert.strictEqual(picomatch.constants.CHAR_PERCENT, '%'.charCodeAt(0));
+  });
+  it('should expose the character code of "+" as CHAR_PLUS', () => {
+    assert.strictEqual(picomatch.constants.CHAR_PLUS, '+'.charCodeAt(0));
+  });
 });
