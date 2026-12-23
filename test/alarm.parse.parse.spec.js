@@ -324,4 +324,8 @@ describe('alarm: parse', () => {
   it('should match across segments with a pattern that is only a globstar without fast paths', () => {
     assert.strictEqual(picomatch.isMatch('a/b', '**', { fastpaths: false }), true);
   });
+
+  it('should flag the parsed state of a pattern that is only a globstar', () => {
+    assert.strictEqual(picomatch.parse('**').globstar, true);
+  });
 });
