@@ -127,5 +127,15 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual({ base, glob }, { base: '', glob: '@(a\0/c' });
     });
+
+    it('should not split parts on a slash inside an extglob when scanning to the end', () => {
+      assert.deepStrictEqual(scan('@(a/b)', { parts: true, noparen: true }).parts, ['@(a/b)']);
+    });
+
+    it('should mark the token when a backslash is inside an extglob', () => {
+      const { tokens } = scan('@(\\a)', { tokens: true });
+
+      assert.strictEqual(tokens[0].backslashes, true);
+    });
   });
 });
