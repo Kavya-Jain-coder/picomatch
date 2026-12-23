@@ -42,5 +42,16 @@ describe('picomatch', () => {
     it('should mark a brace range as a brace when scanning stops at the dots', () => {
       assert.strictEqual(scan('{1..2}').isBrace, true);
     });
+
+    it('should not start a new base after an open brace range cut off by a null byte', () => {
+      // the null byte ends the brace loop before a closing brace is seen
+      const { base, glob } = scan('{1..2\0/b', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '{1..2\0/b' });
+    });
+
+    it('should not split parts on a slash inside a brace range when scanning to the end', () => {
+      assert.deepStrictEqual(scan('{1../2}', { parts: true }).parts, ['{1../2}']);
+    });
   });
 });
