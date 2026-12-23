@@ -53,5 +53,10 @@ describe('picomatch', () => {
     it('should not split parts on a slash inside a brace range when scanning to the end', () => {
       assert.deepStrictEqual(scan('{1../2}', { parts: true }).parts, ['{1../2}']);
     });
+
+    it('should stop scanning a brace range at the dots when not scanning to the end', () => {
+      // the backslash follows the dots, so it is never reached and the base stays escaped
+      assert.strictEqual(scan('{1..\\2}', { noext: true, unescape: true }).base, '{1..\\2}');
+    });
   });
 });
