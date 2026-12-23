@@ -286,4 +286,14 @@ describe('alarm: parse', () => {
   it('should count a second star after text as consumed input with the bash option', () => {
     assert.strictEqual(picomatch.parse('a**', { bash: true }).consumed, 'a**');
   });
+
+  it('should not turn stars after a comma outside braces into a globstar', () => {
+    assert.strictEqual(picomatch.isMatch('x/a,b', 'x/a,**'), true);
+    assert.strictEqual(picomatch.isMatch('x/a,b/c', 'x/a,**'), false);
+  });
+
+  it('should not turn stars after text inside braces into a globstar', () => {
+    assert.strictEqual(picomatch.isMatch('ax', '{a**,b}'), true);
+    assert.strictEqual(picomatch.isMatch('ax/y', '{a**,b}'), false);
+  });
 });
