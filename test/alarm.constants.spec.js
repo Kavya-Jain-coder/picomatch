@@ -16,4 +16,16 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "A" as CHAR_UPPERCASE_A', () => {
     assert.strictEqual(picomatch.constants.CHAR_UPPERCASE_A, 'A'.charCodeAt(0));
   });
+
+  it('should expose the character code of "a" as CHAR_LOWERCASE_A', () => {
+    assert.strictEqual(picomatch.constants.CHAR_LOWERCASE_A, 'a'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "Z" as CHAR_UPPERCASE_Z', () => {
+    assert.strictEqual(picomatch.constants.CHAR_UPPERCASE_Z, 'Z'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "z" as CHAR_LOWERCASE_Z', () => {
+    assert.strictEqual(picomatch.constants.CHAR_LOWERCASE_Z, 'z'.charCodeAt(0));
+  });
 });
