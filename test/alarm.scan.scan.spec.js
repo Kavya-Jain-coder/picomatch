@@ -74,5 +74,9 @@ describe('picomatch', () => {
       // the backslash follows the comma, so it is never reached and the base stays escaped
       assert.strictEqual(scan('{a,\\b}', { noext: true, unescape: true }).base, '{a,\\b}');
     });
+
+    it('should not split parts on a slash inside a brace list when scanning to the end', () => {
+      assert.deepStrictEqual(scan('{a,/b}', { parts: true }).parts, ['{a,/b}']);
+    });
   });
 });
