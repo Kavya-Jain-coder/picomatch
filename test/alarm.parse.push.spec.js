@@ -19,4 +19,21 @@ describe('alarm: parse push', () => {
     assert(isMatch('xy', '?(**|a)'));
     assert(!isMatch('x/y', '?(**|a)'));
   });
+
+  it('should report ** before text as a star token', () => {
+    const { parse } = require('..');
+    const { tokens } = parse('**a');
+    assert.strictEqual(tokens[1].type, 'star');
+  });
+
+  it('should pass ** before a brace range to expandRange as a single star', () => {
+    const { parse } = require('..');
+    const calls = [];
+    const expandRange = (start, end) => {
+      calls.push([start, end]);
+      return 'x';
+    };
+    parse('{**..a}', { expandRange });
+    assert.deepStrictEqual(calls, [['*', 'a']]);
+  });
 });
