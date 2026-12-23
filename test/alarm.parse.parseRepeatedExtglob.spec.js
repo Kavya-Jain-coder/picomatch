@@ -23,4 +23,10 @@ describe('alarms: parse parseRepeatedExtglob', () => {
     assert(!isMatch(')', '+(+([)]))'));
     assert(!isMatch('))', '+(+([)]))'));
   });
+
+  it('should stay inside brackets until the closing bracket', () => {
+    // the `)` follows an `a` in `[a)]` and still belongs to the class, so the extglob is risky
+    assert(!isMatch('a', '+(+([a)]))'));
+    assert(!isMatch('a)', '+(+([a)]))'));
+  });
 });
