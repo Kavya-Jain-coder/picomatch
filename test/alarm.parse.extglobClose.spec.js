@@ -55,4 +55,12 @@ describe('alarm: parse extglobClose', () => {
   it('should close the paren count of a risky repeated extglob', () => {
     assert.doesNotThrow(() => parse('+(a|aa)', { strictBrackets: true }));
   });
+
+  it('should mark the closing paren of an ordinary extglob as part of an extglob', () => {
+    const { tokens } = parse('!(a)');
+    const close = tokens.find(token => token.type === 'paren' && token.value === ')');
+
+    assert(close);
+    assert.strictEqual(close.extglob, true);
+  });
 });
