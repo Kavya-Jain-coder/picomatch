@@ -1,0 +1,17 @@
+// Alarms by Inside Job. Each test here fails when one planted bug comes back.
+'use strict';
+
+const assert = require('assert');
+const { isMatch } = require('..');
+
+describe('alarm: parse push', () => {
+  it('should not treat ** before a comma outside braces as a globstar', () => {
+    assert(isMatch('a,', '**,'));
+    assert(!isMatch('a/b,', '**,'));
+  });
+
+  it('should not treat ** before text inside braces as a globstar', () => {
+    assert(isMatch('xa', '{**a,b}'));
+    assert(!isMatch('x/ya', '{**a,b}'));
+  });
+});
