@@ -60,4 +60,19 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.makeRe('abc', { contains: true }, true), 'abc');
     assert.strictEqual(picomatch.makeRe('abc', {}, true), '^(?:abc)$');
   });
+
+  it('should skip a null character in the pattern', () => {
+    assert.strictEqual(picomatch.parse('a/\u0000b').output, picomatch.parse('a/b').output);
+    assert.strictEqual(picomatch.isMatch('a/b', 'a/\u0000b'), true);
+  });
+
+  it('should treat an escaped slash as a path separator without the bash option', () => {
+    assert.strictEqual(picomatch.isMatch('a/x', 'a\\/*'), true);
+    assert.strictEqual(picomatch.isMatch('a/.x', 'a\\/*'), false);
+  });
+
+  it('should only keep the backslash of an escaped slash when the bash option is true', () => {
+    assert.strictEqual(picomatch.isMatch('a/.x', 'a\\/*', { bash: false }), false);
+    assert.strictEqual(picomatch.isMatch('a/.x', 'a\\/*', { bash: true }), true);
+  });
 });
