@@ -61,4 +61,13 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "#" as CHAR_HASH', () => {
     assert.strictEqual(picomatch.constants.CHAR_HASH, '#'.charCodeAt(0));
   });
+  it('should expose the character code of "-" as CHAR_HYPHEN_MINUS', () => {
+    assert.strictEqual(picomatch.constants.CHAR_HYPHEN_MINUS, '-'.charCodeAt(0));
+  });
+  it('should expose the character code of "<" as CHAR_LEFT_ANGLE_BRACKET', () => {
+    assert.strictEqual(picomatch.constants.CHAR_LEFT_ANGLE_BRACKET, '<'.charCodeAt(0));
+  });
+  it('should expose the character code of "\\n" as CHAR_LINE_FEED', () => {
+    assert.strictEqual(picomatch.constants.CHAR_LINE_FEED, '\n'.charCodeAt(0));
+  });
 });
