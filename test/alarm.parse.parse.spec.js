@@ -301,4 +301,8 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('ax', '+(a**)'), true);
     assert.strictEqual(picomatch.isMatch('ax/y', '+(a**)'), false);
   });
+
+  it('should count a second star after text as consumed input without the bash option', () => {
+    assert.strictEqual(picomatch.parse('a**').consumed, 'a**');
+  });
 });
