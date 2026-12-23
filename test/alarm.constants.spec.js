@@ -79,4 +79,10 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "+" as CHAR_PLUS', () => {
     assert.strictEqual(picomatch.constants.CHAR_PLUS, '+'.charCodeAt(0));
   });
+  it('should expose the character code of ">" as CHAR_RIGHT_ANGLE_BRACKET', () => {
+    assert.strictEqual(picomatch.constants.CHAR_RIGHT_ANGLE_BRACKET, '>'.charCodeAt(0));
+  });
+  it('should expose the character code of ";" as CHAR_SEMICOLON', () => {
+    assert.strictEqual(picomatch.constants.CHAR_SEMICOLON, ';'.charCodeAt(0));
+  });
 });
