@@ -170,4 +170,9 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.parse('{a}').output, '\\{a\\}');
     assert.strictEqual(picomatch.isMatch('{a}', '{a}'), true);
   });
+
+  it('should treat an extra closing brace after a brace expression as text', () => {
+    assert.strictEqual(picomatch.isMatch('a}', '{a,b}}'), true);
+    assert.strictEqual(picomatch.isMatch('a', '{a,b}}'), false);
+  });
 });
