@@ -262,4 +262,12 @@ describe('alarm: parse', () => {
     const star = picomatch.parse('a/***').tokens.find(token => token.type === 'star');
     assert.strictEqual(star.value, '***');
   });
+
+  it('should keep the globstar flag when a globstar is merged back into a star', () => {
+    assert.strictEqual(picomatch.parse('a/***').globstar, true);
+  });
+
+  it('should count a star merged into a globstar as consumed input', () => {
+    assert.strictEqual(picomatch.parse('a/***').consumed, 'a/***');
+  });
 });
