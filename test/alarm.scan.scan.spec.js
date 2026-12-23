@@ -116,5 +116,16 @@ describe('picomatch', () => {
     it('should detect an extglob when noext is false', () => {
       assert.strictEqual(scan('@(a)', { noext: false }).isExtglob, true);
     });
+
+    it('should detect an extglob that starts with a question mark', () => {
+      assert.strictEqual(scan('?(a)').isExtglob, true);
+    });
+
+    it('should not start a new base after an open extglob cut off by a null byte', () => {
+      // the null byte ends the extglob loop before a closing paren is seen
+      const { base, glob } = scan('@(a\0/c', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '@(a\0/c' });
+    });
   });
 });
