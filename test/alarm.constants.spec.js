@@ -94,4 +94,13 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "\\t" as CHAR_TAB', () => {
     assert.strictEqual(picomatch.constants.CHAR_TAB, '\t'.charCodeAt(0));
   });
+  it('should expose the character code of "_" as CHAR_UNDERSCORE', () => {
+    assert.strictEqual(picomatch.constants.CHAR_UNDERSCORE, '_'.charCodeAt(0));
+  });
+  it('should expose the character code of "|" as CHAR_VERTICAL_LINE', () => {
+    assert.strictEqual(picomatch.constants.CHAR_VERTICAL_LINE, '|'.charCodeAt(0));
+  });
+  it('should expose the character code of "\\uFEFF" as CHAR_ZERO_WIDTH_NOBREAK_SPACE', () => {
+    assert.strictEqual(picomatch.constants.CHAR_ZERO_WIDTH_NOBREAK_SPACE, '\uFEFF'.charCodeAt(0));
+  });
 });
