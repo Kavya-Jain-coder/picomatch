@@ -11,4 +11,9 @@ describe('alarms: parse hasRepeatedCharPrefixOverlap', () => {
     assert(isMatch('a', '+(ab|a)'));
     assert(isMatch('aba', '+(ab|a)'));
   });
+
+  it('should literalize repeated-character branches when the longer one comes first', () => {
+    assert(!isMatch('aaa', '+(aa|a)'));
+    assert(isMatch('+(aa|a)', '+(aa|a)'));
+  });
 });
