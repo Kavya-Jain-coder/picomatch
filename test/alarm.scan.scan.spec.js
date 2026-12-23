@@ -22,5 +22,13 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual(tokens.map(token => token.isGlob), [false, true]);
     });
+
+    it('should unescape the base when the only backslash is inside braces', () => {
+      assert.strictEqual(scan('{a\\b}', { unescape: true }).base, '{ab}');
+    });
+
+    it('should not treat an escaped comma inside braces as a brace separator', () => {
+      assert.strictEqual(scan('{a\\,b}').isGlob, false);
+    });
   });
 });
