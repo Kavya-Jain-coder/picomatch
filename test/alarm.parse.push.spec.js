@@ -14,4 +14,9 @@ describe('alarm: parse push', () => {
     assert(isMatch('xa', '{**a,b}'));
     assert(!isMatch('x/ya', '{**a,b}'));
   });
+
+  it('should not treat ** before a pipe inside an extglob as a globstar', () => {
+    assert(isMatch('xy', '?(**|a)'));
+    assert(!isMatch('x/y', '?(**|a)'));
+  });
 });
