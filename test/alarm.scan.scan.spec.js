@@ -105,5 +105,16 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual(tokens.map(token => token.isGlob), [false, false]);
     });
+
+    it('should move the base past a double slash after an open paren cut off by a null byte', () => {
+      // the null byte ends the paren loop before a closing paren is seen
+      const { base, glob } = scan('(a\0//c', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '(a\0/', glob: 'c' });
+    });
+
+    it('should detect an extglob when noext is false', () => {
+      assert.strictEqual(scan('@(a)', { noext: false }).isExtglob, true);
+    });
   });
 });
