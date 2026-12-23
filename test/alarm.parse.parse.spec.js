@@ -90,4 +90,14 @@ describe('alarm: parse', () => {
     assert.strictEqual(regex.test('a\\'), true);
     assert.strictEqual(regex.test('a'), false);
   });
+
+  it('should collapse a run of four backslashes', () => {
+    const options = { fastpaths: false };
+    const pattern = 'a\\\\\\\\b';
+    assert.strictEqual(picomatch.parse(pattern, options).output, 'a\\\\b');
+
+    const regex = picomatch.makeRe(pattern, options);
+    assert.strictEqual(regex.test('a\\b'), true);
+    assert.strictEqual(regex.test('a\\\\b'), false);
+  });
 });
