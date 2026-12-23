@@ -11,4 +11,10 @@ describe('alarms: parse parseRepeatedExtglob', () => {
     assert(!isMatch('a', '+(+(\\a))'));
     assert(!isMatch('aa', '+(+(\\a))'));
   });
+
+  it('should not close a repeated extglob on an escaped parenthesis', () => {
+    // the `\\)` is a literal, so the nested `+(...)` ends the branch and the extglob is risky
+    assert(!isMatch(')', '+(+(\\)))'));
+    assert(!isMatch('))', '+(+(\\)))'));
+  });
 });
