@@ -197,5 +197,9 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual({ base, glob }, { base: '', glob: '*a/b' });
     });
+
+    it('should unescape the glob when unescape is true', () => {
+      assert.strictEqual(scan('foo/\\*a*', { unescape: true }).glob, '*a*');
+    });
   });
 });
