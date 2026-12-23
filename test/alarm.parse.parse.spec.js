@@ -374,4 +374,9 @@ describe('alarm: parse', () => {
   it('should flag the parsed state of a leading globstar segment', () => {
     assert.strictEqual(picomatch.parse('**/a').globstar, true);
   });
+
+  it('should replace the single star with the globstar when stars open a brace expression', () => {
+    assert.strictEqual(picomatch.isMatch('b', '{**,a}'), true);
+    assert.strictEqual(picomatch.isMatch('.b', '{**,a}'), false);
+  });
 });
