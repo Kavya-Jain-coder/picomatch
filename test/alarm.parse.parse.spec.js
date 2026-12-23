@@ -21,4 +21,17 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.parse('a', { dot: false }).dot, false);
     assert.strictEqual(picomatch.parse('a', { dot: true }).dot, true);
   });
+
+  it('should only flag the parsed state as a globstar when the pattern has one', () => {
+    assert.strictEqual(picomatch.parse('a').globstar, false);
+    assert.strictEqual(picomatch.parse('a/*').globstar, false);
+    assert.strictEqual(picomatch.parse('a/**').globstar, true);
+  });
+
+  it('should strip a leading ./ from the pattern before parsing', () => {
+    const state = picomatch.parse('./a/*.js');
+    assert.strictEqual(state.prefix, './');
+    assert.strictEqual(state.output, picomatch.parse('a/*.js').output);
+    assert.strictEqual(picomatch.isMatch('a/b.js', './a/*.js'), true);
+  });
 });
