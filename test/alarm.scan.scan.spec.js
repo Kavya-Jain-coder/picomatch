@@ -38,5 +38,9 @@ describe('picomatch', () => {
     it('should close the outer brace after a nested brace pair', () => {
       assert.strictEqual(scan('{{a}}').isBrace, true);
     });
+
+    it('should mark a brace range as a brace when scanning stops at the dots', () => {
+      assert.strictEqual(scan('{1..2}').isBrace, true);
+    });
   });
 });
