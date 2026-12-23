@@ -237,4 +237,15 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('ab', '@(a?)'), true);
     assert.strictEqual(picomatch.isMatch('@ab', '@(a?)'), false);
   });
+
+  it('should count the at sign of an at extglob as consumed input', () => {
+    const state = picomatch.parse('@(a)');
+    assert.strictEqual(state.consumed, '@(a)');
+    assert.strictEqual(state.tokens.filter(token => token.type === 'at').length, 1);
+  });
+
+  it('should merge a third star into a preceding globstar as a single star', () => {
+    const match = picomatch.makeRe('a/***', { capture: true }).exec('a/bcd');
+    assert.deepStrictEqual(Array.from(match), ['a/bcd', 'bcd']);
+  });
 });
