@@ -29,4 +29,10 @@ describe('alarms: parse parseRepeatedExtglob', () => {
     assert(!isMatch('a', '+(+([a)]))'));
     assert(!isMatch('a)', '+(+([a)]))'));
   });
+
+  it('should not count an unopened closing bracket against the next class', () => {
+    // the first `]` is a literal, so the `)` in `[)]` belongs to the class and the extglob is risky
+    assert(!isMatch('])', '+(+(][)]))'));
+    assert(!isMatch('])])', '+(+(][)]))'));
+  });
 });
