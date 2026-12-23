@@ -52,4 +52,13 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "=" as CHAR_EQUAL', () => {
     assert.strictEqual(picomatch.constants.CHAR_EQUAL, '='.charCodeAt(0));
   });
+  it('should expose the character code of "\\f" as CHAR_FORM_FEED', () => {
+    assert.strictEqual(picomatch.constants.CHAR_FORM_FEED, '\f'.charCodeAt(0));
+  });
+  it('should expose the character code of "`" as CHAR_GRAVE_ACCENT', () => {
+    assert.strictEqual(picomatch.constants.CHAR_GRAVE_ACCENT, '`'.charCodeAt(0));
+  });
+  it('should expose the character code of "#" as CHAR_HASH', () => {
+    assert.strictEqual(picomatch.constants.CHAR_HASH, '#'.charCodeAt(0));
+  });
 });
