@@ -278,4 +278,12 @@ describe('alarm: parse', () => {
   it('should keep a globstar inside braces when the bash option is false', () => {
     assert.strictEqual(picomatch.isMatch('b/c', '{a,**}', { bash: false }), true);
   });
+
+  it('should not turn leading stars followed by one character into a globstar with the bash option', () => {
+    assert.strictEqual(picomatch.parse('**a', { bash: true }).globstar, false);
+  });
+
+  it('should count a second star after text as consumed input with the bash option', () => {
+    assert.strictEqual(picomatch.parse('a**', { bash: true }).consumed, 'a**');
+  });
 });
