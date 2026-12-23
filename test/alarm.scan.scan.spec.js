@@ -157,5 +157,15 @@ describe('picomatch', () => {
 
       assert.strictEqual(tokens[0].backslashes, true);
     });
+
+    it('should mark a closed bracket expression as a bracket', () => {
+      assert.strictEqual(scan('[a]').isBracket, true);
+    });
+
+    it('should not start a new base after a closed bracket expression', () => {
+      const { base, glob } = scan('[a]/b', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '[a]/b' });
+    });
   });
 });
