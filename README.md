@@ -1,3 +1,5 @@
+> **This is a fork.** It is the practice target of [Inside Job](https://github.com/Kavya-Jain-coder/inside-job), a hackathon project whose agents open and merge pull requests here on their own. For the real library, go to [micromatch/picomatch](https://github.com/micromatch/picomatch).
+
 <h1 align="center">Picomatch</h1>
 
 <p align="center">
