@@ -34,4 +34,20 @@ describe('alarm: parse', () => {
     assert.strictEqual(state.output, picomatch.parse('a/*.js').output);
     assert.strictEqual(picomatch.isMatch('a/b.js', './a/*.js'), true);
   });
+
+  it('should keep a dot literal with the unescape option when the pattern has no backslashes', () => {
+    assert.strictEqual(picomatch.isMatch('a.b', 'a.b', { unescape: true }), true);
+    assert.strictEqual(picomatch.isMatch('axb', 'a.b', { unescape: true }), false);
+  });
+
+  it('should treat an escaped question mark as a literal on the fast path', () => {
+    assert.strictEqual(picomatch.isMatch('a?b', 'a\\?b'), true);
+    assert.strictEqual(picomatch.isMatch('axb', 'a\\?b'), false);
+  });
+
+  it('should treat every dot in consecutive dots as a literal on the fast path', () => {
+    const regex = picomatch.makeRe('a..b');
+    assert.strictEqual(regex.test('a..b'), true);
+    assert.strictEqual(regex.test('a.xb'), false);
+  });
 });
