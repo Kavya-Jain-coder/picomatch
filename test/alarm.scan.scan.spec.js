@@ -58,5 +58,9 @@ describe('picomatch', () => {
       // the backslash follows the dots, so it is never reached and the base stays escaped
       assert.strictEqual(scan('{1..\\2}', { noext: true, unescape: true }).base, '{1..\\2}');
     });
+
+    it('should mark a brace list as a brace when scanning stops at the comma', () => {
+      assert.strictEqual(scan('{a,b}').isBrace, true);
+    });
   });
 });
