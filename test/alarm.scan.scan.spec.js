@@ -167,5 +167,10 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual({ base, glob }, { base: '', glob: '[a]/b' });
     });
+
+    it('should stop scanning at an open bracket cut off by a null byte', () => {
+      // the null byte ends the bracket loop before a closing bracket is seen
+      assert.strictEqual(scan('[a\0*').isGlob, false);
+    });
   });
 });
