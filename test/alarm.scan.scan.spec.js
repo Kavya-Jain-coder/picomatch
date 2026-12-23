@@ -207,5 +207,9 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual(tokens.map(token => token.value), ['!', 'b']);
     });
+
+    it('should add up the depth of every segment followed by a slash', () => {
+      assert.strictEqual(scan('a/b/c', { tokens: true }).maxDepth, 3);
+    });
   });
 });
