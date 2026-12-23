@@ -137,5 +137,9 @@ describe('picomatch', () => {
 
       assert.strictEqual(tokens[0].backslashes, true);
     });
+
+    it('should not close an extglob on an escaped paren when scanning to the end', () => {
+      assert.deepStrictEqual(scan('@(\\)/)', { parts: true }).parts, ['@(\\)/)']);
+    });
   });
 });
