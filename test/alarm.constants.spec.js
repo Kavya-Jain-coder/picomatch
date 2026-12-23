@@ -28,4 +28,16 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "z" as CHAR_LOWERCASE_Z', () => {
     assert.strictEqual(picomatch.constants.CHAR_LOWERCASE_Z, 'z'.charCodeAt(0));
   });
+
+  it('should expose the character code of "&" as CHAR_AMPERSAND', () => {
+    assert.strictEqual(picomatch.constants.CHAR_AMPERSAND, '&'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "\\r" as CHAR_CARRIAGE_RETURN', () => {
+    assert.strictEqual(picomatch.constants.CHAR_CARRIAGE_RETURN, '\r'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "^" as CHAR_CIRCUMFLEX_ACCENT', () => {
+    assert.strictEqual(picomatch.constants.CHAR_CIRCUMFLEX_ACCENT, '^'.charCodeAt(0));
+  });
 });
