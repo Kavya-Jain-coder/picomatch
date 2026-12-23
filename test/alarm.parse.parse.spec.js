@@ -100,4 +100,9 @@ describe('alarm: parse', () => {
     assert.strictEqual(regex.test('a\\b'), true);
     assert.strictEqual(regex.test('a\\\\b'), false);
   });
+
+  it('should not convert POSIX classes when the posix option is false', () => {
+    assert.strictEqual(picomatch.isMatch('a', '[[:alpha:]]'), true);
+    assert.strictEqual(picomatch.isMatch('a', '[[:alpha:]]', { posix: false }), false);
+  });
 });
