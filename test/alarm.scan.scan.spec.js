@@ -201,5 +201,11 @@ describe('picomatch', () => {
     it('should unescape the glob when unescape is true', () => {
       assert.strictEqual(scan('foo/\\*a*', { unescape: true }).glob, '*a*');
     });
+
+    it('should set the value of the first token to the prefix', () => {
+      const { tokens } = scan('!a/b', { tokens: true });
+
+      assert.deepStrictEqual(tokens.map(token => token.value), ['!', 'b']);
+    });
   });
 });
