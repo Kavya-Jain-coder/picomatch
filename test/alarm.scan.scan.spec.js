@@ -86,5 +86,11 @@ describe('picomatch', () => {
     it('should split parts on a slash after a closed brace', () => {
       assert.deepStrictEqual(scan('{a}/b', { parts: true }).parts, ['{a}', 'b']);
     });
+
+    it('should not start a new base after a closed brace', () => {
+      const { base, glob } = scan('{a}/*', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '{a}/*' });
+    });
   });
 });
