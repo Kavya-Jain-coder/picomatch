@@ -257,4 +257,9 @@ describe('alarm: parse', () => {
   it('should allow a trailing slash after a globstar merged back into a star', () => {
     assert.strictEqual(picomatch.isMatch('a/b/', 'a/***'), true);
   });
+
+  it('should keep every star in the value of a globstar merged back into a star', () => {
+    const star = picomatch.parse('a/***').tokens.find(token => token.type === 'star');
+    assert.strictEqual(star.value, '***');
+  });
 });
