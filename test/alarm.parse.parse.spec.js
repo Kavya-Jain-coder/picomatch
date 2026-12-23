@@ -50,4 +50,14 @@ describe('alarm: parse', () => {
     assert.strictEqual(regex.test('a..b'), true);
     assert.strictEqual(regex.test('a.xb'), false);
   });
+
+  it('should still use the converted output on the fast path with the contains option', () => {
+    assert.strictEqual(picomatch.isMatch('xxa.byy', 'a.b', { contains: true }), true);
+    assert.strictEqual(picomatch.isMatch('axb', 'a.b', { contains: true }), false);
+  });
+
+  it('should only leave a plain fast path output unwrapped with the contains option', () => {
+    assert.strictEqual(picomatch.makeRe('abc', { contains: true }, true), 'abc');
+    assert.strictEqual(picomatch.makeRe('abc', {}, true), '^(?:abc)$');
+  });
 });
