@@ -3,6 +3,7 @@
 
 const assert = require('assert');
 const { parse } = require('..');
+const { isMatch } = require('..');
 
 describe('alarm: parse extglobClose', () => {
   it('should turn the opening token of a risky repeated extglob into a text token', () => {
@@ -21,5 +22,20 @@ describe('alarm: parse extglobClose', () => {
 
     assert(inner.length > 0);
     assert.deepStrictEqual(inner, inner.map(() => ''));
+  });
+
+  it('should index a brace after a risky repeated extglob by its position in the output', () => {
+    const { output, tokens } = parse('+(a|aa){b,c}');
+    const brace = tokens.find(token => token.type === 'brace' && token.value === '{');
+
+    assert.strictEqual(output.slice(brace.outputIndex), '(b|c)');
+  });
+
+  it('should flag a risky repeated extglob for backtracking', () => {
+    assert.strictEqual(parse('+(a|aa)').backtrack, true);
+  });
+
+  it('should keep a brace range expanded when a risky repeated extglob follows it', () => {
+    assert(isMatch('b+(a|aa)', '{a..c}+(a|aa)'));
   });
 });
