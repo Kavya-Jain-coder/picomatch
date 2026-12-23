@@ -92,5 +92,18 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual({ base, glob }, { base: '', glob: '{a}/*' });
     });
+
+    it('should start the token after a slash with a depth of zero', () => {
+      // with only a leading slash, the last token is never given a depth
+      const { tokens } = scan('/a', { tokens: true });
+
+      assert.deepStrictEqual(tokens.map(token => token.depth), [1, 0]);
+    });
+
+    it('should not mark a literal segment token after a slash as a glob', () => {
+      const { tokens } = scan('foo/bar', { tokens: true });
+
+      assert.deepStrictEqual(tokens.map(token => token.isGlob), [false, false]);
+    });
   });
 });
