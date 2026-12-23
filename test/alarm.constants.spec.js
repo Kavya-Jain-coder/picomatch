@@ -40,4 +40,16 @@ describe('picomatch.constants', () => {
   it('should expose the character code of "^" as CHAR_CIRCUMFLEX_ACCENT', () => {
     assert.strictEqual(picomatch.constants.CHAR_CIRCUMFLEX_ACCENT, '^'.charCodeAt(0));
   });
+
+  it('should expose the character code of ":" as CHAR_COLON', () => {
+    assert.strictEqual(picomatch.constants.CHAR_COLON, ':'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "\\"" as CHAR_DOUBLE_QUOTE', () => {
+    assert.strictEqual(picomatch.constants.CHAR_DOUBLE_QUOTE, '"'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "=" as CHAR_EQUAL', () => {
+    assert.strictEqual(picomatch.constants.CHAR_EQUAL, '='.charCodeAt(0));
+  });
 });
