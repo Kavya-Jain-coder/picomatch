@@ -195,4 +195,9 @@ describe('alarm: parse', () => {
   it('should not count a repeated ./ as consumed input', () => {
     assert.strictEqual(picomatch.parse('././a').consumed, 'a');
   });
+
+  it('should not bring back the dot of a repeated ./ when the output is rebuilt', () => {
+    assert.strictEqual(picomatch.isMatch('2', '././{1..3}'), true);
+    assert.strictEqual(picomatch.isMatch('.2', '././{1..3}'), false);
+  });
 });
