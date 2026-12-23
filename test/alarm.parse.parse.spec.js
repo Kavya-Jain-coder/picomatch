@@ -132,4 +132,21 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('[ab]', '[ab]', { literalBrackets: true }), true);
     assert.strictEqual(picomatch.isMatch('a', '[ab]', { literalBrackets: true }), false);
   });
+
+  it('should store the escaped value on the bracket token when the literalBrackets option is true', () => {
+    const state = picomatch.parse('[ab]', { literalBrackets: true });
+    const bracket = state.tokens.find(token => token.type === 'bracket');
+    assert.strictEqual(bracket.value, '\\[ab\\]');
+  });
+
+  it('should open a brace expression when the nobrace option is false', () => {
+    assert.strictEqual(picomatch.isMatch('a', '{a,b}', { nobrace: false }), true);
+    assert.strictEqual(picomatch.isMatch('c', '{a,b}', { nobrace: false }), false);
+  });
+
+  it('should close a brace expression when the nobrace option is false', () => {
+    const options = { nobrace: false, strictBrackets: true };
+    assert.doesNotThrow(() => picomatch.parse('{a,b}', options));
+    assert.strictEqual(picomatch.parse('{a,b}', options).output, picomatch.parse('{a,b}').output);
+  });
 });
