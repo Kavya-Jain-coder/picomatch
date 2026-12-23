@@ -16,5 +16,11 @@ describe('picomatch', () => {
       // scanning stops at the closing brace, so the backslash is never reached
       assert.strictEqual(scan('{a}\\b', { unescape: true }).base, '{a}\\b');
     });
+
+    it('should not mark a literal first segment token as a glob', () => {
+      const { tokens } = scan('foo/*', { tokens: true });
+
+      assert.deepStrictEqual(tokens.map(token => token.isGlob), [false, true]);
+    });
   });
 });
