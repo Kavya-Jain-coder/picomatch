@@ -351,4 +351,9 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('a', '@(a/**/)'), true);
     assert.strictEqual(picomatch.isMatch('ab', '@(a/**/)'), false);
   });
+
+  it('should mark a globstar between two segments as a globstar token', () => {
+    const token = picomatch.parse('a/**/b').tokens.find(token => token.value === '**');
+    assert.strictEqual(token.type, 'globstar');
+  });
 });
