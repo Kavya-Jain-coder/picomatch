@@ -85,4 +85,13 @@ describe('picomatch.constants', () => {
   it('should expose the character code of ";" as CHAR_SEMICOLON', () => {
     assert.strictEqual(picomatch.constants.CHAR_SEMICOLON, ';'.charCodeAt(0));
   });
+  it('should expose the character code of "\'" as CHAR_SINGLE_QUOTE', () => {
+    assert.strictEqual(picomatch.constants.CHAR_SINGLE_QUOTE, '\''.charCodeAt(0));
+  });
+  it('should expose the character code of " " as CHAR_SPACE', () => {
+    assert.strictEqual(picomatch.constants.CHAR_SPACE, ' '.charCodeAt(0));
+  });
+  it('should expose the character code of "\\t" as CHAR_TAB', () => {
+    assert.strictEqual(picomatch.constants.CHAR_TAB, '\t'.charCodeAt(0));
+  });
 });
