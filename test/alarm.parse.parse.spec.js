@@ -160,4 +160,14 @@ describe('alarm: parse', () => {
     assert.strictEqual(regex.test('{a,b}'), true);
     assert.strictEqual(regex.test('{a,b'), false);
   });
+
+  it('should keep the text before a literal brace set in the output', () => {
+    assert.strictEqual(picomatch.isMatch('a{b}', 'a{b}'), true);
+    assert.strictEqual(picomatch.isMatch('{b}', 'a{b}'), false);
+  });
+
+  it('should escape the opening brace of a brace set without a comma or range', () => {
+    assert.strictEqual(picomatch.parse('{a}').output, '\\{a\\}');
+    assert.strictEqual(picomatch.isMatch('{a}', '{a}'), true);
+  });
 });
