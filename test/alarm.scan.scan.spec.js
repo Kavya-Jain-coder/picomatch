@@ -62,5 +62,17 @@ describe('picomatch', () => {
     it('should mark a brace list as a brace when scanning stops at the comma', () => {
       assert.strictEqual(scan('{a,b}').isBrace, true);
     });
+
+    it('should not start a new base after an open brace list cut off by a null byte', () => {
+      // the null byte ends the brace loop before a closing brace is seen
+      const { base, glob } = scan('{a,b\0/c', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '{a,b\0/c' });
+    });
+
+    it('should stop scanning a brace list at the comma when not scanning to the end', () => {
+      // the backslash follows the comma, so it is never reached and the base stays escaped
+      assert.strictEqual(scan('{a,\\b}', { noext: true, unescape: true }).base, '{a,\\b}');
+    });
   });
 });
