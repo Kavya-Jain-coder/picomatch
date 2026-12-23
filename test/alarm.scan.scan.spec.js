@@ -151,5 +151,11 @@ describe('picomatch', () => {
     it('should split parts on a slash after a question mark when scanning to the end', () => {
       assert.deepStrictEqual(scan('?/b', { parts: true }).parts, ['?', 'b']);
     });
+
+    it('should mark the token when a backslash is inside brackets', () => {
+      const { tokens } = scan('[\\a]', { tokens: true });
+
+      assert.strictEqual(tokens[0].backslashes, true);
+    });
   });
 });
