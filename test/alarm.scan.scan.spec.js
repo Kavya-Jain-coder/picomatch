@@ -211,5 +211,12 @@ describe('picomatch', () => {
     it('should add up the depth of every segment followed by a slash', () => {
       assert.strictEqual(scan('a/b/c', { tokens: true }).maxDepth, 3);
     });
+
+    it('should not read any character when the input is empty', () => {
+      // an empty array has no charCodeAt, so reading even one character throws
+      const { base, isGlob } = scan([]);
+
+      assert.deepStrictEqual({ base, isGlob }, { base: [], isGlob: false });
+    });
   });
 });
