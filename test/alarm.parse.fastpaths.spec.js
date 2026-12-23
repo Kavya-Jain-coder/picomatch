@@ -17,4 +17,12 @@ describe('alarm: parse.fastpaths', () => {
     const regex = picomatch.makeRe('***', { bash: true, capture: true });
     assert.deepStrictEqual(Array.from(regex.exec('a')), ['a', 'a']);
   });
+
+  it('should capture a fast path globstar only when the capture option is enabled', () => {
+    const captured = picomatch.makeRe('**', { capture: true });
+    assert.deepStrictEqual(Array.from(captured.exec('a/b')), ['a/b', 'a/b']);
+
+    const uncaptured = picomatch.makeRe('**');
+    assert.deepStrictEqual(Array.from(uncaptured.exec('a/b')), ['a/b']);
+  });
 });
