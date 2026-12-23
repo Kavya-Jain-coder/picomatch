@@ -396,4 +396,17 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('1/.a', '{1..3}/.*'), true);
     assert.strictEqual(picomatch.isMatch('1/aa', '{1..3}/.*'), false);
   });
+
+  it('should still require a character for a star segment when the output is rebuilt', () => {
+    assert.strictEqual(picomatch.isMatch('1/a', '{1..3}/*'), true);
+    assert.strictEqual(picomatch.isMatch('1/', '{1..3}/*'), false);
+  });
+
+  it('should escape the opening bracket when the only closing bracket is escaped', () => {
+    assert.strictEqual(picomatch.isMatch('[a]', '[a\\]'), true);
+  });
+
+  it('should reject a bracket left open by an escaped closing bracket in strict mode', () => {
+    assert.throws(() => picomatch.parse('[a\\]', { strictBrackets: true }), /Missing closing: "\]"/);
+  });
 });
