@@ -1,0 +1,19 @@
+// Alarms by Inside Job. Each test here fails when one planted bug comes back.
+'use strict';
+
+const assert = require('assert');
+const picomatch = require('..');
+
+describe('picomatch.constants', () => {
+  it('should expose the character code of "0" as CHAR_0', () => {
+    assert.strictEqual(picomatch.constants.CHAR_0, '0'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "9" as CHAR_9', () => {
+    assert.strictEqual(picomatch.constants.CHAR_9, '9'.charCodeAt(0));
+  });
+
+  it('should expose the character code of "A" as CHAR_UPPERCASE_A', () => {
+    assert.strictEqual(picomatch.constants.CHAR_UPPERCASE_A, 'A'.charCodeAt(0));
+  });
+});
