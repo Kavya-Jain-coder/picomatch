@@ -383,4 +383,17 @@ describe('alarm: parse', () => {
   it('should flag the parsed state when text follows leading stars', () => {
     assert.strictEqual(picomatch.parse('**a').globstar, true);
   });
+
+  it('should keep converting stars after plain text when the regex option is true', () => {
+    assert.strictEqual(picomatch.isMatch('a/bcd', 'a/b*', { regex: true }), true);
+  });
+
+  it('should not match a dot segment with a dot star when the output is rebuilt', () => {
+    assert.strictEqual(picomatch.isMatch('1/..', '{1..3}/.*'), false);
+  });
+
+  it('should keep the literal dot before a star when the output is rebuilt', () => {
+    assert.strictEqual(picomatch.isMatch('1/.a', '{1..3}/.*'), true);
+    assert.strictEqual(picomatch.isMatch('1/aa', '{1..3}/.*'), false);
+  });
 });
