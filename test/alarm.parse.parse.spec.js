@@ -116,4 +116,20 @@ describe('alarm: parse', () => {
     assert.doesNotThrow(() => picomatch.parse('[a', { ...strict, nobracket: true }));
     assert.throws(() => picomatch.parse('[a', { ...strict, nobracket: false }), /Missing closing: "\]"/);
   });
+
+  it('should close a bracket expression when the nobracket option is false', () => {
+    assert.strictEqual(picomatch.isMatch('a', '[ab]', { nobracket: false }), true);
+    assert.strictEqual(picomatch.isMatch('c', '[ab]', { nobracket: false }), false);
+  });
+
+  it('should not require an opening bracket in strict mode when the nobracket option is true', () => {
+    const strict = { strictBrackets: true };
+    assert.doesNotThrow(() => picomatch.parse('a]', { ...strict, nobracket: true }));
+    assert.throws(() => picomatch.parse('a]', strict), /Missing opening: "\["/);
+  });
+
+  it('should only match literal brackets when the literalBrackets option is true', () => {
+    assert.strictEqual(picomatch.isMatch('[ab]', '[ab]', { literalBrackets: true }), true);
+    assert.strictEqual(picomatch.isMatch('a', '[ab]', { literalBrackets: true }), false);
+  });
 });
