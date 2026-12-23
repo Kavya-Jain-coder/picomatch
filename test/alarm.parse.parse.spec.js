@@ -75,4 +75,10 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('a/.x', 'a\\/*', { bash: false }), false);
     assert.strictEqual(picomatch.isMatch('a/.x', 'a\\/*', { bash: true }), true);
   });
+
+  it('should drop the backslash of an escaped dot or semicolon', () => {
+    const options = { fastpaths: false };
+    assert.strictEqual(picomatch.parse('a\\;b', options).output, 'a;b');
+    assert.strictEqual(picomatch.parse('a/\\.*', options).output, picomatch.parse('a/.*', options).output);
+  });
 });
