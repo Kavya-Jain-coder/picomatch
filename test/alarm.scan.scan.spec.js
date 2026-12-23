@@ -78,5 +78,13 @@ describe('picomatch', () => {
     it('should not split parts on a slash inside a brace list when scanning to the end', () => {
       assert.deepStrictEqual(scan('{a,/b}', { parts: true }).parts, ['{a,/b}']);
     });
+
+    it('should split parts on a slash after a closed brace that had an escaped opening', () => {
+      assert.deepStrictEqual(scan('\\{a}/b', { parts: true }).parts, ['\\{a}', 'b']);
+    });
+
+    it('should split parts on a slash after a closed brace', () => {
+      assert.deepStrictEqual(scan('{a}/b', { parts: true }).parts, ['{a}', 'b']);
+    });
   });
 });
