@@ -186,4 +186,9 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('b', 'a/./b'), false);
     assert.strictEqual(picomatch.isMatch('a', '!./a'), false);
   });
+
+  it('should not match a dotfile with a star that follows a repeated ./', () => {
+    assert.strictEqual(picomatch.isMatch('a', '././*'), true);
+    assert.strictEqual(picomatch.isMatch('.a', '././*'), false);
+  });
 });
