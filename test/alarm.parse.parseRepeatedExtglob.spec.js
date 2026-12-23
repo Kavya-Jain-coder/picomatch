@@ -1,0 +1,14 @@
+// Alarms by Inside Job. Each test here fails when one planted bug comes back.
+
+'use strict';
+
+const assert = require('assert');
+const { isMatch } = require('..');
+
+describe('alarms: parse parseRepeatedExtglob', () => {
+  it('should keep reading a repeated extglob after an escaped character', () => {
+    // the nested `+(...)` is seen past the `\\a`, so the extglob is risky and is not expanded
+    assert(!isMatch('a', '+(+(\\a))'));
+    assert(!isMatch('aa', '+(+(\\a))'));
+  });
+});
