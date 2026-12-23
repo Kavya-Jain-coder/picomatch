@@ -370,4 +370,8 @@ describe('alarm: parse', () => {
     const { tokens } = picomatch.parse('**/a');
     assert.strictEqual(tokens[1].value, '**');
   });
+
+  it('should flag the parsed state of a leading globstar segment', () => {
+    assert.strictEqual(picomatch.parse('**/a').globstar, true);
+  });
 });
