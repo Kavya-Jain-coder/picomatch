@@ -379,4 +379,8 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('b', '{**,a}'), true);
     assert.strictEqual(picomatch.isMatch('.b', '{**,a}'), false);
   });
+
+  it('should flag the parsed state when text follows leading stars', () => {
+    assert.strictEqual(picomatch.parse('**a').globstar, true);
+  });
 });
