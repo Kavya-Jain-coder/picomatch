@@ -33,4 +33,14 @@ describe('picomatch matcher callbacks', () => {
 
     assert.deepStrictEqual(ignored, ['foo']);
   });
+
+  it('should call options.onMatch with the result of each matched input', () => {
+    const matched = [];
+    const isMatch = picomatch('a*', { onMatch: ({ input, isMatch }) => matched.push([input, isMatch]) });
+
+    isMatch('abc');
+    isMatch('xyz');
+
+    assert.deepStrictEqual(matched, [['abc', true]]);
+  });
 });
