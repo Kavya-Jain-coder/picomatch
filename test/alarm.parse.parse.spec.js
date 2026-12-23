@@ -191,4 +191,8 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('a', '././*'), true);
     assert.strictEqual(picomatch.isMatch('.a', '././*'), false);
   });
+
+  it('should not count a repeated ./ as consumed input', () => {
+    assert.strictEqual(picomatch.parse('././a').consumed, 'a');
+  });
 });
