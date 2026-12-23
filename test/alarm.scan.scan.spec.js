@@ -218,5 +218,29 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual({ base, isGlob }, { base: [], isGlob: false });
     });
+
+    it('should not report an extglob when noext turns true during the scan', () => {
+      // the getter is false while the extglob is scanned, and true on every later read
+      let reads = 0;
+      const options = {
+        get noext() {
+          return ++reads > 1;
+        }
+      };
+
+      assert.strictEqual(scan('@(a)', options).isExtglob, false);
+    });
+
+    it('should return an empty string as the prefix when the input is an empty array', () => {
+      // slicing an array gives an array, so the prefix must not be cut from the input
+      assert.strictEqual(scan([]).prefix, '');
+    });
+
+    it('should return a String object as the glob unchanged when there is no base', () => {
+      // slicing a String object gives a primitive, so the glob must be the input itself
+      const input = Object('*');
+
+      assert.strictEqual(scan(input).glob, input);
+    });
   });
 });
