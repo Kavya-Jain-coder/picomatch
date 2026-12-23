@@ -305,4 +305,14 @@ describe('alarm: parse', () => {
   it('should count a second star after text as consumed input without the bash option', () => {
     assert.strictEqual(picomatch.parse('a**').consumed, 'a**');
   });
+
+  it('should not strip a /** that is followed by more text in its segment', () => {
+    assert.strictEqual(picomatch.isMatch('a/x/yb', 'a/**/**b'), true);
+    assert.strictEqual(picomatch.isMatch('a/xb', 'a/**/**b'), true);
+  });
+
+  it('should end a pattern that is only a globstar with a globstar token', () => {
+    const { tokens } = picomatch.parse('**');
+    assert.strictEqual(tokens[tokens.length - 1].type, 'globstar');
+  });
 });
