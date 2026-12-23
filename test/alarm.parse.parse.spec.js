@@ -175,4 +175,15 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('a}', '{a,b}}'), true);
     assert.strictEqual(picomatch.isMatch('a', '{a,b}}'), false);
   });
+
+  it('should keep a comma literal inside parens nested in a brace expression', () => {
+    assert.strictEqual(picomatch.isMatch('a,b', '{(a,b),c}'), true);
+    assert.strictEqual(picomatch.isMatch('a', '{(a,b),c}'), false);
+  });
+
+  it('should only strip a ./ found at the start of the parsed pattern', () => {
+    assert.strictEqual(picomatch.isMatch('a/./b', 'a/./b'), true);
+    assert.strictEqual(picomatch.isMatch('b', 'a/./b'), false);
+    assert.strictEqual(picomatch.isMatch('a', '!./a'), false);
+  });
 });
