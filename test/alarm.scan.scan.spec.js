@@ -184,5 +184,18 @@ describe('picomatch', () => {
 
       assert.deepStrictEqual({ base, glob }, { base: '', glob: '(a)/b' });
     });
+
+    it('should not start a new base after text following an open paren cut off by a null byte', () => {
+      // the null byte ends the paren loop, so only the following text marks the glob as finished
+      const { base, glob } = scan('(a\0b/c', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '(a\0b/c' });
+    });
+
+    it('should not start a new base after literal text that follows a glob', () => {
+      const { base, glob } = scan('*a/b', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '*a/b' });
+    });
   });
 });
