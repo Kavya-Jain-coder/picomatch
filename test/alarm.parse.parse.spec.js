@@ -248,4 +248,13 @@ describe('alarm: parse', () => {
     const match = picomatch.makeRe('a/***', { capture: true }).exec('a/bcd');
     assert.deepStrictEqual(Array.from(match), ['a/bcd', 'bcd']);
   });
+
+  it('should keep merging stars after a globstar was merged back into a star', () => {
+    assert.strictEqual(picomatch.isMatch('a/b', 'a/****'), true);
+    assert.strictEqual(picomatch.isMatch('a/b/c', 'a/****'), false);
+  });
+
+  it('should allow a trailing slash after a globstar merged back into a star', () => {
+    assert.strictEqual(picomatch.isMatch('a/b/', 'a/***'), true);
+  });
 });
