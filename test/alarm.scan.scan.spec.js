@@ -172,5 +172,11 @@ describe('picomatch', () => {
       // the null byte ends the bracket loop before a closing bracket is seen
       assert.strictEqual(scan('[a\0*').isGlob, false);
     });
+
+    it('should mark the token when a backslash is inside parens', () => {
+      const { tokens } = scan('(\\a)', { tokens: true });
+
+      assert.strictEqual(tokens[0].backslashes, true);
+    });
   });
 });
