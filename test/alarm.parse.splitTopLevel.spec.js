@@ -88,4 +88,11 @@ describe('alarms: parse splitTopLevel', () => {
     assert(isMatch('a', '+(@(b|a|aa|c))'));
     assert(isMatch('aaa', '+(@(b|a|aa|c))'));
   });
+
+  it('should split at a pipe after an unmatched closing parenthesis', () => {
+    // `[])` ends the bracket early for the splitter, leaving `)` unmatched;
+    // `a` overlaps with `aa`, so the extglob is risky and is not expanded
+    assert(!isMatch('a', '+([])]|a|aa)'));
+    assert(!isMatch('aaa', '+([])]|a|aa)'));
+  });
 });
