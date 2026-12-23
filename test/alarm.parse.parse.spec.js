@@ -270,4 +270,12 @@ describe('alarm: parse', () => {
   it('should count a star merged into a globstar as consumed input', () => {
     assert.strictEqual(picomatch.parse('a/***').consumed, 'a/***');
   });
+
+  it('should count the second star as consumed input with the noglobstar option', () => {
+    assert.strictEqual(picomatch.parse('a/**', { noglobstar: true }).consumed, 'a/**');
+  });
+
+  it('should keep a globstar inside braces when the bash option is false', () => {
+    assert.strictEqual(picomatch.isMatch('b/c', '{a,**}', { bash: false }), true);
+  });
 });
