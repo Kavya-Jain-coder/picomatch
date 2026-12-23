@@ -149,4 +149,15 @@ describe('alarm: parse', () => {
     assert.doesNotThrow(() => picomatch.parse('{a,b}', options));
     assert.strictEqual(picomatch.parse('{a,b}', options).output, picomatch.parse('{a,b}').output);
   });
+
+  it('should treat a closing brace without an opening brace as text', () => {
+    assert.doesNotThrow(() => picomatch.parse('a}'));
+    assert.strictEqual(picomatch.parse('a}').output, 'a}');
+  });
+
+  it('should keep the closing brace in the regex when the nobrace option is true', () => {
+    const regex = picomatch.makeRe('{a,b}', { nobrace: true });
+    assert.strictEqual(regex.test('{a,b}'), true);
+    assert.strictEqual(regex.test('{a,b'), false);
+  });
 });
