@@ -200,4 +200,14 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('2', '././{1..3}'), true);
     assert.strictEqual(picomatch.isMatch('.2', '././{1..3}'), false);
   });
+
+  it('should keep both dots in the value of a range token in an unclosed brace', () => {
+    const dots = picomatch.parse('{a..b').tokens.find(token => token.type === 'dots');
+    assert.strictEqual(dots.value, '..');
+  });
+
+  it('should append the second dot to the output of a range token in an unclosed brace', () => {
+    const dots = picomatch.parse('{a..b').tokens.find(token => token.type === 'dots');
+    assert.strictEqual(dots.output, '\\..');
+  });
 });
