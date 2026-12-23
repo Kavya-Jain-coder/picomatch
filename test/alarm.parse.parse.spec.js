@@ -409,4 +409,8 @@ describe('alarm: parse', () => {
   it('should reject a bracket left open by an escaped closing bracket in strict mode', () => {
     assert.throws(() => picomatch.parse('[a\\]', { strictBrackets: true }), /Missing closing: "\]"/);
   });
+
+  it('should reject a single unclosed brace in strict mode', () => {
+    assert.throws(() => picomatch.parse('{a,b', { strictBrackets: true }), /Missing closing: "\}"/);
+  });
 });
