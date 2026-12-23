@@ -210,4 +210,14 @@ describe('alarm: parse', () => {
     const dots = picomatch.parse('{a..b').tokens.find(token => token.type === 'dots');
     assert.strictEqual(dots.output, '\\..');
   });
+
+  it('should open a question mark extglob whose second inner character is a question mark', () => {
+    assert.strictEqual(picomatch.isMatch('ab', '?(a?)'), true);
+    assert.strictEqual(picomatch.isMatch('xab', '?(a?)'), false);
+  });
+
+  it('should open a plus extglob whose second inner character is a question mark', () => {
+    assert.strictEqual(picomatch.isMatch('abac', '+(a?)'), true);
+    assert.strictEqual(picomatch.isMatch('+ab', '+(a?)'), false);
+  });
 });
