@@ -141,5 +141,15 @@ describe('picomatch', () => {
     it('should not close an extglob on an escaped paren when scanning to the end', () => {
       assert.deepStrictEqual(scan('@(\\)/)', { parts: true }).parts, ['@(\\)/)']);
     });
+
+    it('should not start a new base after a question mark', () => {
+      const { base, glob } = scan('?/b', { scanToEnd: true });
+
+      assert.deepStrictEqual({ base, glob }, { base: '', glob: '?/b' });
+    });
+
+    it('should split parts on a slash after a question mark when scanning to the end', () => {
+      assert.deepStrictEqual(scan('?/b', { parts: true }).parts, ['?', 'b']);
+    });
   });
 });
