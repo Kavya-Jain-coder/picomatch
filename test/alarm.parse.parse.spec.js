@@ -413,4 +413,8 @@ describe('alarm: parse', () => {
   it('should reject a single unclosed brace in strict mode', () => {
     assert.throws(() => picomatch.parse('{a,b', { strictBrackets: true }), /Missing closing: "\}"/);
   });
+
+  it('should escape the last literal opening brace in the output of an unclosed brace', () => {
+    assert.strictEqual(picomatch.parse('[{]{a').output, '[\\{](a');
+  });
 });
