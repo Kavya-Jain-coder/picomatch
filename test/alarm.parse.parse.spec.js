@@ -105,4 +105,15 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('a', '[[:alpha:]]'), true);
     assert.strictEqual(picomatch.isMatch('a', '[[:alpha:]]', { posix: false }), false);
   });
+
+  it('should add quoted characters to the value of the preceding token', () => {
+    const slash = picomatch.parse('a/"**"').tokens.find(token => token.type === 'slash');
+    assert.strictEqual(slash.value, '/\\*\\*');
+  });
+
+  it('should only reject an unclosed bracket in strict mode when nobracket is not true', () => {
+    const strict = { strictBrackets: true };
+    assert.doesNotThrow(() => picomatch.parse('[a', { ...strict, nobracket: true }));
+    assert.throws(() => picomatch.parse('[a', { ...strict, nobracket: false }), /Missing closing: "\]"/);
+  });
 });
