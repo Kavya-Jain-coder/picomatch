@@ -17,4 +17,11 @@ describe('alarms: parse isPlainBranch', () => {
     assert(isMatch('@', '+(@|@@)'));
     assert(isMatch('@@@', '+(@|@@)'));
   });
+
+  it('should only skip the one character that follows a backslash', () => {
+    // the second `@` in `\@@` is not escaped, so that branch is not plain and
+    // the extglob is expanded
+    assert(isMatch('@', '+(\\@|\\@@)'));
+    assert(isMatch('@@@', '+(\\@|\\@@)'));
+  });
 });
