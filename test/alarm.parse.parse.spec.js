@@ -342,4 +342,13 @@ describe('alarm: parse', () => {
     const { tokens } = picomatch.parse('a/**');
     assert.strictEqual(tokens[tokens.length - 1].value, '**');
   });
+
+  it('should count both stars of a trailing globstar segment as consumed input', () => {
+    assert.strictEqual(picomatch.parse('a/**').consumed, 'a/**');
+  });
+
+  it('should match the parent path when only one character follows a globstar and its slash', () => {
+    assert.strictEqual(picomatch.isMatch('a', '@(a/**/)'), true);
+    assert.strictEqual(picomatch.isMatch('ab', '@(a/**/)'), false);
+  });
 });
