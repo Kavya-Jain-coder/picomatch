@@ -360,4 +360,14 @@ describe('alarm: parse', () => {
   it('should flag the parsed state of a globstar between two segments', () => {
     assert.strictEqual(picomatch.parse('a/**/b').globstar, true);
   });
+
+  it('should mark a leading globstar segment as a globstar token', () => {
+    const { tokens } = picomatch.parse('**/a');
+    assert.strictEqual(tokens[1].type, 'globstar');
+  });
+
+  it('should keep both stars in the value of a leading globstar segment', () => {
+    const { tokens } = picomatch.parse('**/a');
+    assert.strictEqual(tokens[1].value, '**');
+  });
 });
