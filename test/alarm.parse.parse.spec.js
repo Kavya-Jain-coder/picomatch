@@ -328,4 +328,13 @@ describe('alarm: parse', () => {
   it('should flag the parsed state of a pattern that is only a globstar', () => {
     assert.strictEqual(picomatch.parse('**').globstar, true);
   });
+
+  it('should count both stars of a pattern that is only a globstar as consumed input', () => {
+    assert.strictEqual(picomatch.parse('**').consumed, '**');
+  });
+
+  it('should end a pattern with a trailing globstar segment with a globstar token', () => {
+    const { tokens } = picomatch.parse('a/**');
+    assert.strictEqual(tokens[tokens.length - 1].type, 'globstar');
+  });
 });
