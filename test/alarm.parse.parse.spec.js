@@ -296,4 +296,9 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('ax', '{a**,b}'), true);
     assert.strictEqual(picomatch.isMatch('ax/y', '{a**,b}'), false);
   });
+
+  it('should not turn stars after text inside an extglob into a globstar', () => {
+    assert.strictEqual(picomatch.isMatch('ax', '+(a**)'), true);
+    assert.strictEqual(picomatch.isMatch('ax/y', '+(a**)'), false);
+  });
 });
