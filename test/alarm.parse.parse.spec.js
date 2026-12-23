@@ -220,4 +220,21 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.isMatch('abac', '+(a?)'), true);
     assert.strictEqual(picomatch.isMatch('+ab', '+(a?)'), false);
   });
+
+  it('should add a plus only once when the regex option is false', () => {
+    const options = { regex: false, fastpaths: false };
+    assert.strictEqual(picomatch.isMatch('a+', 'a+', options), true);
+    assert.strictEqual(picomatch.isMatch('a++', 'a+', options), false);
+  });
+
+  it('should add a plain literal plus only once', () => {
+    const options = { fastpaths: false };
+    assert.strictEqual(picomatch.isMatch('a+b', 'a+b', options), true);
+    assert.strictEqual(picomatch.isMatch('a++b', 'a+b', options), false);
+  });
+
+  it('should open an at extglob whose second inner character is a question mark', () => {
+    assert.strictEqual(picomatch.isMatch('ab', '@(a?)'), true);
+    assert.strictEqual(picomatch.isMatch('@ab', '@(a?)'), false);
+  });
 });
