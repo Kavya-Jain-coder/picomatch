@@ -81,4 +81,13 @@ describe('alarm: parse', () => {
     assert.strictEqual(picomatch.parse('a\\;b', options).output, 'a;b');
     assert.strictEqual(picomatch.parse('a/\\.*', options).output, picomatch.parse('a/.*', options).output);
   });
+
+  it('should treat a trailing backslash as a literal backslash', () => {
+    const options = { fastpaths: false };
+    assert.strictEqual(picomatch.parse('a\\', options).output, 'a\\\\');
+
+    const regex = picomatch.makeRe('a\\', options);
+    assert.strictEqual(regex.test('a\\'), true);
+    assert.strictEqual(regex.test('a'), false);
+  });
 });
