@@ -38,4 +38,21 @@ describe('alarm: parse extglobClose', () => {
   it('should keep a brace range expanded when a risky repeated extglob follows it', () => {
     assert(isMatch('b+(a|aa)', '{a..c}+(a|aa)'));
   });
+
+  it('should keep a token for the closing paren of a risky repeated extglob', () => {
+    const { tokens } = parse('+(a|aa)');
+    assert.strictEqual(tokens[tokens.length - 1].value, ')');
+  });
+
+  it('should mark the closing paren of a risky repeated extglob as part of an extglob', () => {
+    const { tokens } = parse('+(a|aa)');
+    const close = tokens.find(token => token.type === 'paren' && token.value === ')');
+
+    assert(close);
+    assert.strictEqual(close.extglob, true);
+  });
+
+  it('should close the paren count of a risky repeated extglob', () => {
+    assert.doesNotThrow(() => parse('+(a|aa)', { strictBrackets: true }));
+  });
 });
