@@ -30,5 +30,13 @@ describe('picomatch', () => {
     it('should not treat an escaped comma inside braces as a brace separator', () => {
       assert.strictEqual(scan('{a\\,b}').isGlob, false);
     });
+
+    it('should find a comma that follows a nested brace pair', () => {
+      assert.strictEqual(scan('{a{b},c}').isGlob, true);
+    });
+
+    it('should close the outer brace after a nested brace pair', () => {
+      assert.strictEqual(scan('{{a}}').isBrace, true);
+    });
   });
 });
