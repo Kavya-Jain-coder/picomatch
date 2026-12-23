@@ -337,4 +337,9 @@ describe('alarm: parse', () => {
     const { tokens } = picomatch.parse('a/**');
     assert.strictEqual(tokens[tokens.length - 1].type, 'globstar');
   });
+
+  it('should keep both stars in the value of a trailing globstar segment', () => {
+    const { tokens } = picomatch.parse('a/**');
+    assert.strictEqual(tokens[tokens.length - 1].value, '**');
+  });
 });
